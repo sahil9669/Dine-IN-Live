@@ -287,7 +287,7 @@ const Login = () => {
           ${isSignUp ? "-translate-x-full" : ""}`}
         >
           <div
-            className={`bg-gradient-to-r from-[#D2691E] to-[#8B4513] text-white h-full w-[200%] relative -left-full transition-transform duration-700 ease-in-out
+            className={`text-[#7C2D12] h-full w-[200%] relative -left-full transition-transform duration-700 ease-in-out
             ${isSignUp ? "translate-x-1/2" : ""}`}
           >
             {/* OVERLAY LEFT (Shown when Right Panel is Active) */}
@@ -380,8 +380,8 @@ const Login = () => {
 
         .overlay-btn {
           background: transparent;
-          border: 1px solid white;
-          color: white;
+          border: 1px solid #7C2D12;
+          color:#7C2D12;
           padding: 12px 45px;
           border-radius: 25px;
           font-weight: bold;
