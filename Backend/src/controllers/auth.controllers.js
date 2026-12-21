@@ -1,6 +1,7 @@
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const User = require("../models/user.model");
+const JWT_SECRET = require("../config/jwt");
 
 // ===============================
 // Register User
@@ -107,7 +108,7 @@ const loginUser = async (req, res) => {
             {
                 userId: user._id
             },
-            process.env.JWT_SECRET || "secretkey",
+            JWT_SECRET,
             {
                 expiresIn: "7d"
             }

@@ -54,14 +54,4 @@ router.delete(
 );
 
 
-// =====================================
-// Initial Admin Setup
-// =====================================
-
-// Make the first admin
-router.post(
-    "/seed-admin",
-    adminController.seedAdmin
-);
-
 module.exports = router;

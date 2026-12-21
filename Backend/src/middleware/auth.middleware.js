@@ -1,11 +1,6 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/user.model");
-
-const JWT_SECRET = process.env.JWT_SECRET;
-
-if (!JWT_SECRET) {
-    console.warn("⚠️ JWT_SECRET is not configured in .env");
-}
+const JWT_SECRET = require("../config/jwt");
 
 // ===============================
 // Verify Authentication
@@ -20,10 +15,7 @@ const verifyToken = async (req, res, next) => {
     }
 
     try {
-        const decoded = jwt.verify(
-            token,
-            JWT_SECRET || "secretkey"
-        );
+        const decoded = jwt.verify(token, JWT_SECRET);
 
         if (!decoded.userId) {
             return res.status(401).json({

@@ -160,66 +160,10 @@ const deleteMess = async (req, res) => {
     }
 };
 
-// ===============================
-// Seed First Admin
-// ===============================
-const seedAdmin = async (req, res) => {
-    const { username } = req.body;
-
-    if (!username) {
-        return res.status(400).json({
-            error: "Username is required"
-        });
-    }
-
-    try {
-        const existingAdmin = await User.findOne({
-            role: "admin"
-        });
-
-        if (existingAdmin) {
-            return res.status(403).json({
-                error: "An admin already exists"
-            });
-        }
-
-        const user = await User.findOne({
-            username
-        });
-
-        if (!user) {
-            return res.status(404).json({
-                error: "User not found"
-            });
-        }
-
-        user.role = "admin";
-        await user.save();
-
-        res.status(200).json({
-            message: `✅ ${username} is now the first admin`,
-            user: {
-                _id: user._id,
-                username: user.username,
-                email: user.email,
-                role: user.role
-            }
-        });
-
-    } catch (err) {
-        console.error("Seed admin error:", err);
-
-        res.status(500).json({
-            error: "Failed to seed admin"
-        });
-    }
-};
-
 module.exports = {
     getAllUsers,
     deleteUser,
     updateUserRole,
     getAllMesses,
-    deleteMess,
-    seedAdmin
+    deleteMess
 };

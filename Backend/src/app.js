@@ -4,6 +4,8 @@ dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 require("dotenv").config();
 
+require("./config/jwt");
+
 const express = require("express");
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
@@ -29,20 +31,17 @@ connectDB();
 app.use(express.json());
 app.use(cookieParser());
 
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://dine-in-live.vercel.app"
+];
+
 app.use(
     cors({
-        origin: "https://dine-in-live.vercel.app",
+        origin: allowedOrigins,
         credentials: true
     })
 );
-
-// app.use(
-//     cors({
-//         origin: "http://localhost:5173",
-//         credentials: true
-//     })
-// );
-
 
 // ===============================
 // Routes
